@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FDFBF7" />
+  <title>A 2027 New Year Surprise from CHAN Wing Kai!</title>
+
+  <!-- Open Graph metadata for WhatsApp, LINE & WeChat preview cards -->
+  <meta property="og:title" content="A 2027 New Year Surprise! ✨🐐" />
+  <meta property="og:description" content="Tap to unbox your interactive 2027 Year of the Goat greeting with Codebar & Codeking — ignite fireworks and scan your lucky barcode fortune!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/codeking.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- PixiJS v7 WebGL Renderer (with seamless Canvas 2D fallback in effects.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js" defer></script>
+</head>
+<body>
+  <!-- Desktop ambient stage framing mobile-first card -->
+  <main class="viewport-stage">
+    <div class="phone-shell" id="app-shell" data-screen="landing">
+      <!-- Full-bleed PixiJS WebGL / Canvas FX Overlay -->
+      <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+      <!-- Persistent Top Utility Bar -->
+      <header class="top-controls">
+        <div class="step-dots" aria-label="Card progress">
+          <button class="step-dot active" data-goto="landing" aria-label="Landing Screen"></button>
+          <button class="step-dot" data-goto="interactive" aria-label="Interactive Fireworks"></button>
+          <button class="step-dot" data-goto="reveal" aria-label="2027 Greeting Reveal"></button>
+          <button class="step-dot" data-goto="share" aria-label="Create and Share"></button>
+        </div>
+        <div class="top-right-actions">
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button id="lang-en-btn" class="lang-opt active" data-lang="en" type="button">EN</button>
+            <button id="lang-zh-btn" class="lang-opt" data-lang="zh" type="button">繁</button>
+          </div>
+          <button id="barcode-quick-btn" class="icon-pill" type="button" title="Scan Barcode Fortune" aria-label="Scan Barcode Fortune">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2"/>
+              <path d="M8 7v10M11 7v10M14 7v10M17 7v10"/>
+            </svg>
+            <span data-i18n="topFortune">Fortune</span>
+          </button>
+          <button id="sound-toggle-top" class="icon-pill sound-on" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span class="sound-icon">🔊</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           SCREEN 1: LANDING SCREEN
+      ========================================================== -->
+      <section class="screen screen-landing active" id="screen-landing" aria-label="Landing Screen">
+        <!-- Decorative festive background motifs -->
+        <div class="ambient-decor" aria-hidden="true">
+          <span class="balloon balloon-gold b1"></span>
+          <span class="balloon balloon-navy b2"></span>
+          <span class="balloon balloon-cream b3"></span>
+          <span class="balloon balloon-gold b4"></span>
+          <span class="sparkle-star s1">✦</span>
+          <span class="sparkle-star s2">✧</span>
+          <span class="sparkle-star s3">✦</span>
+          <span class="sparkle-star s4">★</span>
+          <!-- Festive celebratory starburst & confetti arc filling center stage -->
+          <svg class="landing-burst-svg" viewBox="0 0 380 240" fill="none">
+            <g opacity="0.65">
+              <!-- Left gold firework burst -->
+              <g stroke="#FFB703" stroke-width="2.2" stroke-linecap="round" transform="translate(88 86)">
+                <line x1="0" y1="-34" x2="0" y2="-14"/>
+                <line x1="0" y1="14" x2="0" y2="34"/>
+                <line x1="-34" y1="0" x2="-14" y2="0"/>
+                <line x1="14" y1="0" x2="34" y2="0"/>
+                <line x1="-24" y1="-24" x2="-10" y2="-10"/>
+                <line x1="10" y1="10" x2="24" y2="24"/>
+                <line x1="24" y1="-24" x2="10" y2="-10"/>
+                <line x1="-10" y1="10" x2="-24" y2="24"/>
+                <circle cx="0" cy="0" r="4" fill="#FFD166"/>
+              </g>
+              <!-- Center crimson & gold burst -->
+              <g stroke="#D60425" stroke-width="2" stroke-linecap="round" transform="translate(194 56)">
+                <line x1="0" y1="-28" x2="0" y2="-10"/>
+                <line x1="0" y1="10" x2="0" y2="28"/>
+                <line x1="-28" y1="0" x2="-10" y2="0"/>
+                <line x1="10" y1="0" x2="28" y2="0"/>
+                <line x1="-20" y1="-20" x2="-8" y2="-8"/>
+                <line x1="8" y1="8" x2="20" y2="20"/>
+                <line x1="20" y1="-20" x2="8" y2="-8"/>
+                <line x1="-8" y1="8" x2="-20" y2="20"/>
+                <circle cx="0" cy="0" r="3.5" fill="#FFB703"/>
+              </g>
+              <!-- Right sky-blue & gold burst -->
+              <g stroke="#8ECAE5" stroke-width="2.2" stroke-linecap="round" transform="translate(296 92)">
+                <line x1="0" y1="-30" x2="0" y2="-12"/>
+                <line x1="0" y1="12" x2="0" y2="30"/>
+                <line x1="-30" y1="0" x2="-12" y2="0"/>
+                <line x1="12" y1="0" x2="30" y2="0"/>
+                <line x1="-21" y1="-21" x2="-9" y2="-9"/>
+                <line x1="9" y1="9" x2="21" y2="21"/>
+                <line x1="21" y1="-21" x2="9" y2="-9"/>
+                <line x1="-9" y1="9" x2="-21" y2="21"/>
+                <circle cx="0" cy="0" r="3.5" fill="#FFB703"/>
+              </g>
+              <!-- Festive curly streamers & confetti dots -->
+              <path d="M52,155 Q62,135 48,120 Q38,108 54,96" stroke="#FFB703" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M332,148 Q318,130 334,114 Q344,102 328,90" stroke="#D60425" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="144" cy="112" r="4" fill="#FFB703"/>
+              <circle cx="242" cy="108" r="3.5" fill="#068F55"/>
+              <rect x="156" y="42" width="7" height="4" rx="1.5" fill="#8ECAE5" transform="rotate(24 156 42)"/>
+              <rect x="240" y="64" width="7" height="4" rx="1.5" fill="#FFB703" transform="rotate(-30 240 64)"/>
+              <rect x="118" y="138" width="6" height="4" rx="1.5" fill="#D60425" transform="rotate(15 118 138)"/>
+              <rect x="266" y="134" width="6" height="4" rx="1.5" fill="#1D3557" transform="rotate(-18 266 134)"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Crimson Ribbon Header -->
+        <div class="ribbon-wrap">
+          <div class="festive-ribbon">
+            <span class="ribbon-eyebrow" data-i18n="ribbonEyebrow">YEAR OF THE GOAT • 2027</span>
+            <h1 class="ribbon-title" id="landing-ribbon-title">
+              A 2027 Surprise from<br />
+              <span class="sender-name-slot">CHAN Wing Kai</span>!
+            </h1>
+          </div>
+        </div>
+
+        <!-- Character + Gift Box Hero Stage -->
+        <div class="landing-stage">
+          <!-- Codebar (Left) -->
+          <div class="character-rig codebar-rig landing-codebar" data-character="codebar">
+            <!-- Navy & Gold Spotted Party Hat -->
+            <svg class="acc-party-hat" viewBox="0 0 100 105" aria-hidden="true">
+              <polygon points="50,12 12,92 88,92" fill="#1D3557" stroke="#FFB703" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="50" cy="12" r="10" fill="#FFB703"/>
+              <circle cx="44" cy="44" r="4.5" fill="#FFB703"/>
+              <circle cx="59" cy="60" r="4" fill="#8ECAE5"/>
+              <circle cx="35" cy="72" r="5" fill="#FFB703"/>
+              <circle cx="67" cy="78" r="4.5" fill="#FFB703"/>
+              <path d="M12,92 Q50,102 88,92" fill="none" stroke="#FFB703" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <!-- Gold Bowtie -->
+            <svg class="acc-bowtie" viewBox="0 0 70 32" aria-hidden="true">
+              <polygon points="35,16 6,4 6,28" fill="#FFB703" stroke="#C98300" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="35,16 64,4 64,28" fill="#FFB703" stroke="#C98300" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="35" cy="16" r="6.5" fill="#FFD166" stroke="#C98300" stroke-width="2"/>
+            </svg>
+            <!-- Glowing Sparkler -->
+            <div class="acc-sparkler" title="Tap sparkler!">
+              <div class="sparkler-stick"></div>
+              <div class="sparkler-burst"></div>
+            </div>
+            <img src="assets/codebar.png" alt="Codebar character with barcode 3212 1999" class="char-img" draggable="false" />
+            <button class="barcode-hotspot codebar-hotspot" data-barcode="3212 1999" type="button" aria-label="Scan Codebar barcode 3212 1999">
+              <span class="scan-laser"></span>
+            </button>
+          </div>
+
+          <!-- Codeking (Right) -->
+          <div class="character-rig codeking-rig landing-codeking" data-character="codeking">
+            <!-- Royal Crimson & Gold Cape behind shoulders -->
+            <svg class="acc-royal-cape" viewBox="0 0 220 200" aria-hidden="true">
+              <path d="M52,30 C16,78 4,148 16,184 C55,198 165,198 204,184 C216,148 204,78 168,30 Z" fill="#D60425" stroke="#FFB703" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M56,36 C28,84 22,146 32,175 C64,185 156,185 188,175 C198,146 192,84 164,36" fill="none" stroke="#FFD166" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8"/>
+            </svg>
+            <!-- Vertical 2027 Scroll -->
+            <div class="acc-scroll-2027" aria-hidden="true">
+              <span class="scroll-roller top"></span>
+              <span class="scroll-body">2<br/>0<br/>2<br/>7</span>
+              <span class="scroll-roller bottom"></span>
+            </div>
+            <img src="assets/codeking.png" alt="Codeking character with barcode 0404 1855" class="char-img" draggable="false" />
+            <button class="barcode-hotspot codeking-hotspot" data-barcode="0404 1855" type="button" aria-label="Scan Codeking barcode 0404 1855">
+              <span class="scan-laser"></span>
+            </button>
+          </div>
+
+          <!-- Center Interactive Gift Box -->
+          <button id="gift-box-btn" class="gift-box-rig" type="button" aria-label="Open 2027 Surprise Gift Box">
+            <div class="gift-glow"></div>
+            <div class="gift-lid">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-loop right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="lid-band"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+              <span class="gift-tag">2027</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Primary CTA + Sound Cue -->
+        <div class="landing-footer">
+          <button id="open-surprise-btn" class="btn-primary-red pulse-cta" type="button">
+            <span data-i18n="openSurprise">TAP TO OPEN SURPRISE!</span>
+          </button>
+          <button id="sound-cue-footer" class="sound-cue-bar" type="button">
+            <span class="sound-cue-icon">🔊</span>
+            <span class="sound-cue-label">Sound On – 2027 New Year Celebration</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 2: INTERACTIVE ACTION
+      ========================================================== -->
+      <section class="screen screen-interactive" id="screen-interactive" aria-label="Interactive Celebration">
+        <div class="interactive-header">
+          <h2 class="section-heading navy-heading" id="interactive-heading">Tap Sparklers &amp;<br />Party Poppers!</h2>
+          <div class="energy-meter-wrap">
+            <div class="energy-meter-track">
+              <div class="energy-meter-fill" id="energy-meter-fill" style="width: 0%"></div>
+            </div>
+            <span class="energy-meter-text" id="energy-meter-text">0 / 5 Fireworks Ignited</span>
+          </div>
+        </div>
+
+        <!-- Tappable Festive Props Playground -->
+        <div class="playground-zone" id="playground-zone">
+          <button class="prop-item prop-champagne" data-prop="champagne" type="button" aria-label="Pop Champagne Bottle">
+            <svg viewBox="0 0 90 120" width="76" height="100">
+              <g transform="rotate(-24 45 60)">
+                <rect x="37" y="10" width="16" height="28" rx="4" fill="#FFB703"/>
+                <path d="M35,36 L55,36 L63,58 L63,106 C63,111 58,114 52,114 L38,114 C32,114 27,111 27,106 L27,58 Z" fill="#068F55" stroke="#1D3557" stroke-width="3"/>
+                <rect x="31" y="64" width="28" height="26" rx="4" fill="#FDFBF7" stroke="#FFB703" stroke-width="2.5"/>
+                <text x="45" y="81" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#D60425">2027</text>
+                <circle cx="45" cy="4" r="5" fill="#FFD166"/>
+                <circle cx="32" cy="14" r="3" fill="#FFB703"/>
+                <circle cx="58" cy="12" r="3.5" fill="#D60425"/>
+              </g>
+            </svg>
+            <span class="prop-badge" data-i18n="badgePop">Pop!</span>
+          </button>
+
+          <button class="prop-item prop-popper" data-prop="popper" type="button" aria-label="Trigger Party Popper">
+            <svg viewBox="0 0 100 100" width="76" height="76">
+              <g transform="rotate(-12 50 55)">
+                <polygon points="22,84 52,24 84,56" fill="#FFB703" stroke="#1D3557" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M38,54 L64,74 M46,38 L76,62" stroke="#D60425" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="66" cy="18" r="5" fill="#D60425"/>
+                <circle cx="84" cy="28" r="4.5" fill="#068F55"/>
+                <circle cx="78" cy="12" r="4" fill="#8ECAE5"/>
+                <path d="M52,14 Q62,4 72,10" fill="none" stroke="#FFB703" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <span class="prop-badge" data-i18n="badgeBlast">Blast!</span>
+          </button>
+
+          <button class="prop-item prop-balloon-navy" data-prop="balloon" type="button" aria-label="Pop Navy Party Balloon">
+            <svg viewBox="0 0 70 96" width="58" height="80">
+              <ellipse cx="35" cy="36" rx="26" ry="31" fill="#1D3557" stroke="#FFB703" stroke-width="2.5"/>
+              <ellipse cx="26" cy="24" rx="6" ry="11" fill="rgba(255,255,255,0.28)" transform="rotate(-18 26 24)"/>
+              <polygon points="35,66 30,73 40,73" fill="#1D3557"/>
+              <path d="M35,73 Q42,84 32,94" fill="none" stroke="#FFB703" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="35" y="42" text-anchor="middle" font-size="16" fill="#FFB703">★</text>
+            </svg>
+          </button>
+
+          <button class="prop-item prop-balloon-gold" data-prop="balloon" type="button" aria-label="Pop Golden Party Balloon">
+            <svg viewBox="0 0 70 96" width="54" height="76">
+              <ellipse cx="35" cy="36" rx="25" ry="30" fill="#FFB703" stroke="#D60425" stroke-width="2.5"/>
+              <ellipse cx="26" cy="24" rx="6" ry="10" fill="rgba(255,255,255,0.45)" transform="rotate(-18 26 24)"/>
+              <polygon points="35,65 30,72 40,72" fill="#FFB703"/>
+              <path d="M35,72 Q28,83 38,93" fill="none" stroke="#D60425" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button class="prop-item prop-ingot" data-prop="ingot" type="button" aria-label="Tap Golden Ingot for Prosperity">
+            <svg viewBox="0 0 90 60" width="66" height="46">
+              <path d="M10,24 Q45,42 80,24 L70,48 Q45,56 20,48 Z" fill="#FFB703" stroke="#C98300" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="45" cy="23" rx="20" ry="12" fill="#FFD166" stroke="#C98300" stroke-width="2.5"/>
+              <path d="M10,24 Q24,18 28,26 M80,24 Q66,18 62,26" fill="none" stroke="#C98300" stroke-width="2.5"/>
+            </svg>
+          </button>
+
+          <!-- Tap Hint Pointer -->
+          <div class="tap-pointer-hint" id="tap-pointer-hint" aria-hidden="true">👆</div>
+        </div>
+
+        <!-- Characters Hosting Action Screen -->
+        <div class="interactive-characters">
+          <div class="character-rig codebar-rig action-codebar" data-character="codebar">
+            <svg class="acc-party-hat" viewBox="0 0 100 105" aria-hidden="true">
+              <polygon points="50,12 12,92 88,92" fill="#1D3557" stroke="#FFB703" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="50" cy="12" r="10" fill="#FFB703"/>
+              <circle cx="44" cy="44" r="4.5" fill="#FFB703"/>
+              <circle cx="59" cy="60" r="4" fill="#8ECAE5"/>
+              <circle cx="35" cy="72" r="5" fill="#FFB703"/>
+              <path d="M12,92 Q50,102 88,92" fill="none" stroke="#FFB703" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <svg class="acc-bowtie" viewBox="0 0 70 32" aria-hidden="true">
+              <polygon points="35,16 6,4 6,28" fill="#FFB703" stroke="#C98300" stroke-width="2.5"/>
+              <polygon points="35,16 64,4 64,28" fill="#FFB703" stroke="#C98300" stroke-width="2.5"/>
+              <circle cx="35" cy="16" r="6" fill="#FFD166" stroke="#C98300" stroke-width="2"/>
+            </svg>
+            <button class="acc-sparkler interactive-sparkler" data-prop="sparkler" type="button" aria-label="Tap Codebar's Sparkler">
+              <div class="sparkler-stick"></div>
+              <div class="sparkler-burst"></div>
+            </button>
+            <img src="assets/codebar.png" alt="Codebar" class="char-img" draggable="false" />
+            <button class="barcode-hotspot codebar-hotspot" data-barcode="3212 1999" type="button" aria-label="Scan Codebar barcode 3212 1999">
+              <span class="scan-laser"></span>
+            </button>
+            <span class="char-barcode-chip">3212 1999</span>
+          </div>
+
+          <div class="character-rig codeking-rig action-codeking" data-character="codeking">
+            <svg class="acc-royal-cape" viewBox="0 0 220 200" aria-hidden="true">
+              <path d="M52,30 C16,78 4,148 16,184 C55,198 165,198 204,184 C216,148 204,78 168,30 Z" fill="#D60425" stroke="#FFB703" stroke-width="6" stroke-linejoin="round"/>
+            </svg>
+            <img src="assets/codeking.png" alt="Codeking" class="char-img" draggable="false" />
+            <button class="barcode-hotspot codeking-hotspot" data-barcode="0404 1855" type="button" aria-label="Scan Codeking barcode 0404 1855">
+              <span class="scan-laser"></span>
+            </button>
+            <span class="char-barcode-chip">0404 1855</span>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="interactive-footer">
+          <button id="ignite-fireworks-btn" class="ignite-bar" type="button">
+            <span>🎵 Tap to Ignite Fireworks 🎵</span>
+          </button>
+          <p class="micro-tip" data-i18n="microTip">Tip: Tap either character's barcode to scan your 2027 fortune!</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 3: REVEAL & GREETING (NIGHT SKY)
+      ========================================================== -->
+      <section class="screen screen-reveal" id="screen-reveal" aria-label="2027 Greeting Reveal">
+        <!-- Starry Night Sky + Golden Year of the Goat Constellation -->
+        <div class="reveal-sky" id="reveal-sky">
+          <div class="sky-stars" aria-hidden="true"></div>
+          <div class="reveal-headline-wrap">
+            <span class="zodiac-pill" data-i18n="zodiacPill">YEAR OF THE GOAT</span>
+            <h2 class="reveal-headline" id="reveal-headline">HAPPY NEW YEAR<br /><span class="year-gold">2027!</span></h2>
+          </div>
+
+          <!-- Glowing Golden Line-Art Constellation of the 2027 Goat -->
+          <div class="goat-constellation-wrap" aria-hidden="true">
+            <svg class="goat-svg" viewBox="0 0 260 190" fill="none">
+              <defs>
+                <filter id="gold-glow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <linearGradient id="gold-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF3B0"/>
+                  <stop offset="50%" stop-color="#FFB703"/>
+                  <stop offset="100%" stop-color="#F48C06"/>
+                </linearGradient>
+              </defs>
+              <!-- Graceful leaping Golden Goat silhouette in constellation line-art -->
+              <g filter="url(#gold-glow)" stroke="url(#gold-stroke)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Sweeping curved horns -->
+                <path class="const-path" d="M84,48 C78,24 96,12 114,22"/>
+                <path class="const-path" d="M77,51 C66,28 80,14 96,19"/>
+                <!-- Head, muzzle & beard -->
+                <path class="const-path" d="M84,48 L60,62 L54,73 L66,78 L77,73"/>
+                <path class="const-path" d="M68,78 Q66,90 74,94 Q78,86 80,76"/>
+                <!-- Ear -->
+                <path class="const-path" d="M87,52 Q98,46 95,58"/>
+                <!-- Neck, arched back & fluffy tail -->
+                <path class="const-path" d="M90,58 C106,68 124,78 156,74 C176,71 190,77 196,88"/>
+                <path class="const-path" d="M196,88 Q210,80 212,68 Q202,73 194,81"/>
+                <!-- Chest & belly -->
+                <path class="const-path" d="M77,73 C86,98 94,116 112,118 C138,120 162,118 184,110"/>
+                <!-- Front legs (prancing) -->
+                <path class="const-path" d="M104,116 L86,144 L74,158"/>
+                <path class="const-path" d="M116,118 L112,148 L118,168"/>
+                <!-- Hind legs -->
+                <path class="const-path" d="M174,112 L176,146 L168,168"/>
+                <path class="const-path" d="M188,104 L204,140 L214,164"/>
+                <!-- Subtle internal constellation chords -->
+                <path d="M84,48 L112,118 L156,74 L184,110 L196,88" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+              </g>
+              <!-- Glowing star nodes -->
+              <g fill="#FFF8D6" filter="url(#gold-glow)">
+                <circle cx="84" cy="48" r="3.2"/>
+                <circle cx="60" cy="62" r="2.4"/>
+                <circle cx="114" cy="22" r="2.6"/>
+                <circle cx="156" cy="74" r="3.4"/>
+                <circle cx="196" cy="88" r="3"/>
+                <circle cx="112" cy="118" r="3"/>
+                <circle cx="184" cy="110" r="2.8"/>
+                <circle cx="74" cy="158" r="2.4"/>
+                <circle cx="118" cy="168" r="2.4"/>
+                <circle cx="214" cy="164" r="2.6"/>
+              </g>
+            </svg>
+            <span class="sky-tap-cue" data-i18n="skyTapCue">✨ Tap sky to launch fireworks</span>
+          </div>
+        </div>
+
+        <!-- Characters + Unfurled Greeting Scroll -->
+        <div class="reveal-bottom">
+          <div class="reveal-characters">
+            <div class="character-rig codebar-rig reveal-codebar" data-character="codebar">
+              <svg class="acc-party-hat" viewBox="0 0 100 105" aria-hidden="true">
+                <polygon points="50,12 12,92 88,92" fill="#1D3557" stroke="#FFB703" stroke-width="3.5" stroke-linejoin="round"/>
+                <circle cx="50" cy="12" r="10" fill="#FFB703"/>
+                <circle cx="44" cy="44" r="4.5" fill="#FFB703"/>
+                <circle cx="60" cy="62" r="4.5" fill="#8ECAE5"/>
+                <path d="M12,92 Q50,102 88,92" fill="none" stroke="#FFB703" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <img src="assets/codebar.png" alt="Codebar celebrating" class="char-img" draggable="false" />
+              <button class="barcode-hotspot codebar-hotspot" data-barcode="3212 1999" type="button" aria-label="Scan Codebar barcode 3212 1999">
+                <span class="scan-laser"></span>
+              </button>
+            </div>
+
+            <div class="character-rig codeking-rig reveal-codeking" data-character="codeking">
+              <svg class="acc-royal-cape" viewBox="0 0 220 200" aria-hidden="true">
+                <path d="M52,30 C16,78 4,148 16,184 C55,198 165,198 204,184 C216,148 204,78 168,30 Z" fill="#D60425" stroke="#FFB703" stroke-width="6" stroke-linejoin="round"/>
+              </svg>
+              <img src="assets/codeking.png" alt="Codeking celebrating" class="char-img" draggable="false" />
+              <button class="barcode-hotspot codeking-hotspot" data-barcode="0404 1855" type="button" aria-label="Scan Codeking barcode 0404 1855">
+                <span class="scan-laser"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal Greeting Scroll -->
+          <div class="greeting-scroll-card">
+            <div class="scroll-end left"></div>
+            <div class="scroll-content">
+              <p class="scroll-from" id="scroll-from-text">Best Wishes from <strong class="sender-name-slot">CHAN Wing Kai</strong>!</p>
+              <p class="scroll-blessing" data-i18n="scrollBlessing">Health, Prosperity &amp; Joy in 2027!</p>
+            </div>
+            <div class="scroll-end right"></div>
+          </div>
+
+          <div class="reveal-actions">
+            <button id="goto-share-btn" class="btn-gold-cta" type="button">
+              <span data-i18n="gotoShare">Send Your Own 2027 Greeting →</span>
+            </button>
+            <div class="reveal-sub-actions">
+              <button class="btn-ghost-light" data-barcode="3212 1999" data-i18n="scanCodebar" type="button">Scan 3212 1999</button>
+              <button class="btn-ghost-light" data-barcode="0404 1855" data-i18n="scanCodeking" type="button">Scan 0404 1855</button>
+              <button id="replay-btn" class="btn-ghost-light" data-i18n="replayBtn" type="button">↻ Replay</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 4: VIRAL SHARING ("CREATE MINE")
+      ========================================================== -->
+      <section class="screen screen-share" id="screen-share" aria-label="Create and Share Greeting">
+        <div class="share-card-top">
+          <span class="share-badge" data-i18n="shareBadge">CREATE YOUR PERSONALIZED E-CARD</span>
+          <h2 class="section-heading navy-heading" id="share-heading">Send Your Own<br />2027 Greeting!</h2>
+        </div>
+
+        <form id="share-form" class="share-form" novalidate>
+          <label for="sender-input" class="input-label" data-i18n="inputLabel">Enter your name:</label>
+          <div class="input-wrap">
+            <input
+              id="sender-input"
+              class="name-input"
+              type="text"
+              maxlength="40"
+              placeholder="Name (e.g. CHAN Wing Kai)"
+              autocomplete="name"
+            />
+          </div>
+          <p class="live-preview-pill" id="live-preview-pill">
+            Preview: <strong>A 2027 Surprise from <span id="preview-name-live">CHAN Wing Kai</span>!</strong>
+          </p>
+
+          <button id="share-whatsapp-btn" class="btn-whatsapp" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+            </svg>
+            <span data-i18n="shareWhatsApp">Share on WhatsApp</span>
+          </button>
+
+          <button id="copy-link-btn" class="btn-copy-link" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <span data-i18n="copyLink">Copy Greeting Link</span>
+          </button>
+
+          <div class="alt-share-row">
+            <button id="share-line-btn" class="btn-alt-social" data-i18n="shareLine" type="button">LINE</button>
+            <button id="share-wechat-btn" class="btn-alt-social" data-i18n="shareWeChat" type="button">WeChat</button>
+            <button id="preview-mine-btn" class="btn-alt-social btn-alt-preview" data-i18n="previewCard" type="button">Preview Card</button>
+          </div>
+        </form>
+
+        <!-- Characters Cheering + Speech Bubble -->
+        <div class="share-footer-stage">
+          <div class="speech-bubble" data-i18n="speechBubble">Spread the 2027 Blessings!</div>
+          <div class="share-characters">
+            <div class="character-rig codebar-rig share-codebar" data-character="codebar">
+              <svg class="acc-party-hat" viewBox="0 0 100 105" aria-hidden="true">
+                <polygon points="50,12 12,92 88,92" fill="#1D3557" stroke="#FFB703" stroke-width="3.5" stroke-linejoin="round"/>
+                <circle cx="50" cy="12" r="10" fill="#FFB703"/>
+                <circle cx="44" cy="44" r="4.5" fill="#FFB703"/>
+                <circle cx="60" cy="62" r="4.5" fill="#8ECAE5"/>
+                <path d="M12,92 Q50,102 88,92" fill="none" stroke="#FFB703" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <svg class="acc-bowtie" viewBox="0 0 70 32" aria-hidden="true">
+                <polygon points="35,16 6,4 6,28" fill="#FFB703" stroke="#C98300" stroke-width="2.5"/>
+                <polygon points="35,16 64,4 64,28" fill="#FFB703" stroke="#C98300" stroke-width="2.5"/>
+                <circle cx="35" cy="16" r="6" fill="#FFD166" stroke="#C98300" stroke-width="2"/>
+              </svg>
+              <img src="assets/codebar.png" alt="Codebar waving" class="char-img" draggable="false" />
+              <button class="barcode-hotspot codebar-hotspot" data-barcode="3212 1999" type="button" aria-label="Scan Codebar barcode 3212 1999">
+                <span class="scan-laser"></span>
+              </button>
+            </div>
+
+            <div class="character-rig codeking-rig share-codeking" data-character="codeking">
+              <svg class="acc-royal-cape" viewBox="0 0 220 200" aria-hidden="true">
+                <path d="M52,30 C16,78 4,148 16,184 C55,198 165,198 204,184 C216,148 204,78 168,30 Z" fill="#D60425" stroke="#FFB703" stroke-width="6" stroke-linejoin="round"/>
+              </svg>
+              <img src="assets/codeking.png" alt="Codeking blessing" class="char-img" draggable="false" />
+              <button class="barcode-hotspot codeking-hotspot" data-barcode="0404 1855" type="button" aria-label="Scan Codeking barcode 0404 1855">
+                <span class="scan-laser"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           BARCODE SCAN FORTUNE MODAL
+      ========================================================== -->
+      <div id="fortune-modal" class="fortune-modal" role="dialog" aria-modal="true" aria-labelledby="fortune-title" hidden>
+        <div class="fortune-backdrop" id="fortune-backdrop"></div>
+        <div class="fortune-sheet">
+          <button id="fortune-close-btn" class="fortune-close" type="button" aria-label="Close Fortune">✕</button>
+          <div class="fortune-scanner-box">
+            <img id="fortune-char-img" src="assets/codebar.png" alt="Scanned Character" class="fortune-avatar" />
+            <div class="fortune-barcode-graphic">
+              <div class="barcode-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="scanner-sweep-line"></div>
+              <code id="fortune-code-text" class="fortune-code-text">3212 1999</code>
+            </div>
+          </div>
+          <span id="fortune-badge" class="fortune-badge">CODEBAR'S SPARK FORTUNE</span>
+          <h3 id="fortune-title" class="fortune-title">Radiant Momentum in 2027</h3>
+          <p id="fortune-message" class="fortune-message">
+            A playful spark lights your Year of the Goat — expect joyful breakthroughs, spontaneous laughter, and golden opportunities!
+          </p>
+          <div class="lucky-numbers-block">
+            <span class="lucky-label" data-i18n="luckyNumbersLabel">2027 LUCKY NUMBERS</span>
+            <div id="fortune-numbers" class="lucky-balls"></div>
+          </div>
+          <div class="fortune-meta-row">
+            <span class="fortune-meta-chip"><span data-i18n="luckyColorLabel">Lucky Color:</span> <strong id="fortune-color">Sky Blue</strong></span>
+            <span class="fortune-meta-chip"><span data-i18n="auspiciousVibeLabel">Auspicious Vibe:</span> <strong id="fortune-vibe">★★★★★</strong></span>
+          </div>
+          <div class="fortune-modal-actions">
+            <button id="fortune-rescan-btn" class="btn-primary-red btn-sm" data-i18n="drawNewFortune" type="button">Draw New Fortune</button>
+            <button id="fortune-switch-btn" class="btn-copy-link btn-sm" type="button">Scan 0404 1855</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="effects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
