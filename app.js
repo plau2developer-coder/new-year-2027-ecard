@@ -130,7 +130,7 @@
   const FORTUNE_BANK = {
     '3212 1999': {
       character: 'Codebar',
-      avatar: 'assets/codebar.png',
+      avatar: 'assets/codebar.png?v=2',
       switchTo: '0404 1855',
       en: {
         badge: "CODEBAR'S SPARK FORTUNE",
@@ -187,7 +187,7 @@
     },
     '0404 1855': {
       character: 'Codeking',
-      avatar: 'assets/codeking.png',
+      avatar: 'assets/codeking.png?v=2',
       switchTo: '3212 1999',
       en: {
         badge: "CODEKING'S ROYAL BLESSING",
