@@ -10,6 +10,7 @@
  */
 (function () {
   const DEFAULT_SENDER = 'CHAN Wing Kai';
+  const PUBLIC_BASE_URL = 'https://plau2developer-coder.github.io/new-year-2027-ecard/';
   const REQUIRED_SPARKS = 5;
 
   // Bilingual UI Copy Dictionary (English + Traditional Chinese)
@@ -66,8 +67,7 @@
       toastWeChat: '💬 Link copied — paste in WeChat to share!',
       toastPreview: (name) => `Previewing card from ${name}!`,
       toastLangSwitched: 'Switched to English',
-      whatsappShareText: (name, link) =>
-        `🎆 Happy New Year 2027 (Year of the Goat)! 🐐\n${name} sent you an interactive Codebar & Codeking surprise — tap to ignite fireworks & scan your lucky fortune!\n${link}`
+      whatsappShareText: (_name, link) => link
     },
     zh: {
       htmlLang: 'zh-Hant',
@@ -121,8 +121,7 @@
       toastWeChat: '💬 已複製連結 — 可直接貼到微信分享！',
       toastPreview: (name) => `正在預覽來自 ${name} 的賀卡！`,
       toastLangSwitched: '已切換為繁體中文',
-      whatsappShareText: (name, link) =>
-        `🎆 2027 喜氣羊年・新年快樂！🐐\n${name} 送你一張 Codebar & Codeking 互動新年賀卡 — 點擊燃放煙花，掃描條碼抽出你的 2027 幸運運程！\n${link}`
+      whatsappShareText: (_name, link) => link
     }
   };
 
@@ -415,7 +414,11 @@
   function buildPersonalizedUrl(name) {
     const clean = (name || state.senderName || DEFAULT_SENDER).trim().slice(0, 40) || DEFAULT_SENDER;
     try {
-      const url = new URL(window.location.href);
+      const isLocal =
+        window.location.protocol === 'file:' ||
+        window.location.hostname === '127.0.0.1' ||
+        window.location.hostname === 'localhost';
+      const url = new URL(isLocal ? PUBLIC_BASE_URL : window.location.href);
       url.searchParams.set('name', clean);
       if (state.lang === 'zh') {
         url.searchParams.set('lang', 'zh');
@@ -425,7 +428,7 @@
       return url.toString();
     } catch (e) {
       const langSuffix = state.lang === 'zh' ? '&lang=zh' : '';
-      return `${window.location.origin}${window.location.pathname}?name=${encodeURIComponent(clean)}${langSuffix}`;
+      return `${PUBLIC_BASE_URL}?name=${encodeURIComponent(clean)}${langSuffix}`;
     }
   }
 
