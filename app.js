@@ -46,7 +46,7 @@
       shareBadge: 'CREATE YOUR PERSONALIZED E-CARD',
       shareHeadingHtml: 'Send Your Own<br />2027 Greeting!',
       inputLabel: 'Enter your name:',
-      inputPlaceholder: 'Name (e.g. CHAN Wing Kai)',
+      inputPlaceholder: 'Name (e.g. Chan Tai Man)',
       livePreviewHtml: (name) =>
         `Preview: <strong>A 2027 Surprise from <span id="preview-name-live">${escapeHtml(name)}</span>!</strong>`,
       shareWhatsApp: 'Share on WhatsApp',
@@ -100,7 +100,7 @@
       shareBadge: '製作你的專屬電子賀卡',
       shareHeadingHtml: '送上你的專屬<br />2027 新年祝福！',
       inputLabel: '輸入你的名字：',
-      inputPlaceholder: '請輸入名字（例如：陳永佳 / CHAN Wing Kai）',
+      inputPlaceholder: '請輸入名字（例如：陳大文 / Chan Tai Man）',
       livePreviewHtml: (name) =>
         `預覽：<strong>來自 <span id="preview-name-live">${escapeHtml(name)}</span> 的 2027 新年驚喜！</strong>`,
       shareWhatsApp: '經 WhatsApp 分享',
