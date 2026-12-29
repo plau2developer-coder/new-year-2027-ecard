@@ -404,7 +404,7 @@
 
   function renderLocalizedDynamicText() {
     const copy = t();
-    document.title = copy.docTitle(state.senderName);
+    document.title = copy.htmlLang.startsWith('zh') ? '2027 新年驚喜！' : 'A 2027 New Year Surprise!';
     landingRibbonTitle.innerHTML = copy.landingRibbonHtml(state.senderName);
     scrollFromText.innerHTML = copy.scrollFromHtml(state.senderName);
     const previewName = senderInput.value.trim() || state.senderName;
