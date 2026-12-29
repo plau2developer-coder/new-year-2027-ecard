@@ -18,6 +18,45 @@ const fields = {
 gtag('set', fields);
 gtag('js', new Date());
 gtag('config','G-25GRK2DDBZ',fields);
+// Each in-card link adds one hop. Native forwards preserve the existing hop.
+const raw = new URLSearchParams(location.search).get('gen');
+const depth = /^(?:0|[1-9]\d?)$/.test(raw) ? Number(raw) : 0;
+let finished = false;
+function emit(event, extra = {}) {
+  try {
+    gtag('event', event, {
+      send_to:'G-25GRK2DDBZ', ...fields,
+      card_version:'new_year_v1',
+      share_generation:'G' + depth, ...extra
+    });
+  } catch (_) { /* Analytics must never interrupt the card. */ }
+}
+window.cardStats = Object.freeze({
+  next: Math.min(99, depth + 1),
+  share: () => emit('whatsapp_share_click'),
+  compose: () => emit('whatsapp_compose'),
+  complete() {
+    if (!finished) { finished = true; emit('card_complete'); }
+  }
+});
+document.addEventListener('DOMContentLoaded', () => {
+  // Only labelled voice tracks qualify. Music and sound effects are excluded.
+  const started = new WeakSet();
+  document.addEventListener('loadstart', e => started.delete(e.target), true);
+  document.addEventListener('ended', e => started.delete(e.target), true);
+  document.addEventListener('playing', e => {
+    const track = e.target;
+    if (!track.matches?.('audio[data-voice-lang],audio#narration') ||
+        track.paused || track.muted || track.volume === 0 || started.has(track)) return;
+    const code = track.dataset.voiceLang || track.lang;
+    const language = /^en(?:-|$)/i.test(code) ? 'English' :
+      /^(?:yue|zh-HK)(?:-|$)/i.test(code) ? 'Cantonese' : null;
+    if (!language) return;
+    started.add(track);
+    emit('narration_play', {voice_language:language});
+  }, true);
+  emit('card_open');
+}, {once:true});
 })();
 </script>
 <script async referrerpolicy="no-referrer" src="https://www.googletagmanager.com/gtag/js?id=G-25GRK2DDBZ"></script>
@@ -618,6 +657,6 @@ gtag('config','G-25GRK2DDBZ',fields);
 
   <script src="audio.js"></script>
   <script src="effects.js"></script>
-  <script src="app.js?v=42e689bb"></script>
+  <script src="app.js?v=ga4-events-1"></script>
 </body>
 </html>
