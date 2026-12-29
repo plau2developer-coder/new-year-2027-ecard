@@ -420,6 +420,7 @@
         window.location.hostname === 'localhost';
       const url = new URL(isLocal ? PUBLIC_BASE_URL : window.location.href);
       url.searchParams.set('name', clean);
+      if (window.cardStats) url.searchParams.set('gen', window.cardStats.next);
       if (state.lang === 'zh') {
         url.searchParams.set('lang', 'zh');
       } else {
@@ -428,7 +429,7 @@
       return url.toString();
     } catch (e) {
       const langSuffix = state.lang === 'zh' ? '&lang=zh' : '';
-      return `${PUBLIC_BASE_URL}?name=${encodeURIComponent(clean)}${langSuffix}`;
+      return `${PUBLIC_BASE_URL}?name=${encodeURIComponent(clean)}${langSuffix}&gen=${window.cardStats?.next ?? 1}`;
     }
   }
 
@@ -457,6 +458,7 @@
   /* =========================================================
      NAVIGATION BETWEEN THE 4 SCREENS
   ========================================================= */
+  let openedGift = false;
   function goToScreen(target) {
     if (!screens[target]) return;
     state.currentScreen = target;
@@ -471,6 +473,7 @@
     });
 
     if (target === 'reveal') {
+      if (openedGift && state.sparksCount >= REQUIRED_SPARKS) window.cardStats?.complete();
       window.FestiveFX.launchFireworkShow(true);
       window.FestiveAudio.playFanfare();
     } else {
@@ -478,6 +481,7 @@
     }
 
     if (target === 'landing') {
+      openedGift = false;
       giftBoxBtn.classList.remove('unboxing');
       state.unboxing = false;
     }
@@ -518,6 +522,7 @@
     setTimeout(() => {
       state.sparksCount = 0;
       updateEnergyUI();
+      openedGift = true;
       goToScreen('interactive');
     }, 680);
   }
@@ -788,6 +793,7 @@
       const name = getActiveShareName();
       const link = buildPersonalizedUrl(name);
       const text = t().whatsappShareText(name, link);
+      window.cardStats?.share();
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
       showToast(t().toastWhatsApp);
     });
