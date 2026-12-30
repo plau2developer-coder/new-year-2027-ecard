@@ -9,7 +9,7 @@
  *  - Viral Sharing Loop (WhatsApp, LINE, WeChat, Copy Link)
  */
 (function () {
-  const DEFAULT_SENDER = 'CHAN Wing Kai';
+  const DEFAULT_SENDER = 'Codebar & Codeking';
   const PUBLIC_BASE_URL = 'https://plau2developer-coder.github.io/new-year-2027-ecard/';
   const REQUIRED_SPARKS = 5;
 
@@ -39,7 +39,7 @@
       scrollFromHtml: (name) =>
         `Best Wishes from <strong class="sender-name-slot">${escapeHtml(name)}</strong>!`,
       scrollBlessing: 'Health, Prosperity & Joy in 2027!',
-      gotoShare: 'Send Your Own 2027 Greeting →',
+      gotoShare: 'Personalise & share →',
       scanCodebar: 'Scan 3212 1999',
       scanCodeking: 'Scan 0404 1855',
       replayBtn: '↻ Replay',
@@ -93,7 +93,7 @@
       scrollFromHtml: (name) =>
         `來自 <strong class="sender-name-slot">${escapeHtml(name)}</strong> 的誠摯祝福！`,
       scrollBlessing: '祝您 2027 身體健康、萬事如意、喜樂常伴！',
-      gotoShare: '製作你的專屬 2027 賀卡 →',
+      gotoShare: '加名送畀朋友 →',
       scanCodebar: '掃描 3212 1999',
       scanCodeking: '掃描 0404 1855',
       replayBtn: '↻ 重播',
@@ -332,7 +332,7 @@
     let lang = 'en';
     try {
       const params = new URLSearchParams(window.location.search);
-      const rawName = params.get('name');
+      const rawName = params.get('name') || params.get('from');
       if (rawName && rawName.trim().length > 0) {
         name = rawName.trim().slice(0, 40);
       }
@@ -405,7 +405,12 @@
   function renderLocalizedDynamicText() {
     const copy = t();
     document.title = copy.htmlLang.startsWith('zh') ? '2027 新年驚喜！' : 'A 2027 New Year Surprise!';
+    const query = new URLSearchParams(location.search);
+    const recipient = (query.get('to') || query.get('recipient') || '').trim().slice(0,24);
     landingRibbonTitle.innerHTML = copy.landingRibbonHtml(state.senderName);
+    landingRibbonTitle.style.overflowWrap="anywhere";
+    landingRibbonTitle.style.fontSize = recipient.length + state.senderName.length > 18 ? "14px" : "";
+    if (recipient) landingRibbonTitle.prepend((state.lang==='zh'?'致 ':'To ') + recipient + ' · ');
     scrollFromText.innerHTML = copy.scrollFromHtml(state.senderName);
     const previewName = senderInput.value.trim() || state.senderName;
     livePreviewPill.innerHTML = copy.livePreviewHtml(previewName);
@@ -414,11 +419,7 @@
   function buildPersonalizedUrl(name) {
     const clean = (name || state.senderName || DEFAULT_SENDER).trim().slice(0, 40) || DEFAULT_SENDER;
     try {
-      const isLocal =
-        window.location.protocol === 'file:' ||
-        window.location.hostname === '127.0.0.1' ||
-        window.location.hostname === 'localhost';
-      const url = new URL(isLocal ? PUBLIC_BASE_URL : window.location.href);
+      const url = new URL(PUBLIC_BASE_URL);
       url.searchParams.set('name', clean);
       if (window.cardStats) url.searchParams.set('gen', window.cardStats.next);
       if (state.lang === 'zh') {
@@ -636,7 +637,8 @@
   ========================================================= */
   function getActiveShareName() {
     const typed = senderInput.value.trim();
-    return typed.length > 0 ? typed : state.senderName;
+    if (!typed) {senderInput.focus();showToast(t().inputLabel);}
+    return typed;
   }
 
   function copyTextToClipboard(text, successMsg) {
@@ -790,7 +792,7 @@
 
     shareWhatsAppBtn.addEventListener('click', () => {
       window.FestiveAudio.playButton();
-      const name = getActiveShareName();
+      const name = getActiveShareName(); if(!name)return;
       const link = buildPersonalizedUrl(name);
       const text = t().whatsappShareText(name, link);
       window.cardStats?.share();
@@ -800,7 +802,7 @@
 
     copyLinkBtn.addEventListener('click', () => {
       window.FestiveAudio.playButton();
-      const name = getActiveShareName();
+      const name = getActiveShareName(); if(!name)return;
       const link = buildPersonalizedUrl(name);
       copyTextToClipboard(link, t().toastCopied);
       const dims = window.FestiveFX.getDimensions();
@@ -809,7 +811,7 @@
 
     shareLineBtn.addEventListener('click', () => {
       window.FestiveAudio.playButton();
-      const name = getActiveShareName();
+      const name = getActiveShareName(); if(!name)return;
       const link = buildPersonalizedUrl(name);
       window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(link)}`, '_blank', 'noopener,noreferrer');
       showToast(t().toastLine);
@@ -817,17 +819,18 @@
 
     shareWeChatBtn.addEventListener('click', () => {
       window.FestiveAudio.playButton();
-      const name = getActiveShareName();
+      const name = getActiveShareName(); if(!name)return;
       const link = buildPersonalizedUrl(name);
       copyTextToClipboard(link, t().toastWeChat);
     });
 
     previewMineBtn.addEventListener('click', () => {
       window.FestiveAudio.playUnbox();
-      const name = getActiveShareName();
-      applySenderName(name);
+      const name = getActiveShareName(); if(!name)return;
+
       try {
         const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.delete('to');nextUrl.searchParams.delete('recipient');
         nextUrl.searchParams.set('name', name);
         if (state.lang === 'zh') {
           nextUrl.searchParams.set('lang', 'zh');
@@ -838,6 +841,7 @@
       } catch (e) {
         // file:// or restricted origin
       }
+      applySenderName(name);
       state.sparksCount = 0;
       goToScreen('landing');
       showToast(t().toastPreview(name));

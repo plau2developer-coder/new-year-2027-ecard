@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   <!-- PixiJS v7 WebGL Renderer (with seamless Canvas 2D fallback in effects.js) -->
   <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js" defer></script>
-</head>
+<style>.hub-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;font:bold 14px system-ui;color:#fff2be;background:#170f32dc;border:1px solid #ffda8a88;border-radius:30px;text-decoration:none;padding:4px 13px;white-space:nowrap}.hub-link:focus-visible{outline:3px solid white}</style><style>#goto-share-btn,#share-whatsapp-btn{background:#096543;color:white;border:1px solid #64efac;text-shadow:none;box-shadow:0 3px 0 #043e26;min-height:46px}.reveal-sub-actions{align-items:center}#screen-share{overflow-y:auto}.reveal-sub-actions .hub-link{font-size:12px;min-height:34px}</style></head>
 <body>
   <!-- Desktop ambient stage framing mobile-first card -->
   <main class="viewport-stage">
@@ -521,7 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <button id="goto-share-btn" class="btn-gold-cta" type="button">
               <span data-i18n="gotoShare">Send Your Own 2027 Greeting →</span>
             </button>
-            <div class="reveal-sub-actions">
+            <div class="reveal-sub-actions"><a class="hub-link" href="https://plau2developer-coder.github.io/new-year-2027-ecard/cards/" referrerpolicy="no-referrer">睇另外兩張賀卡 →</a>
               <button class="btn-ghost-light" data-barcode="3212 1999" data-i18n="scanCodebar" type="button">Scan 3212 1999</button>
               <button class="btn-ghost-light" data-barcode="0404 1855" data-i18n="scanCodeking" type="button">Scan 0404 1855</button>
               <button id="replay-btn" class="btn-ghost-light" data-i18n="replayBtn" type="button">↻ Replay</button>
@@ -657,6 +657,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   <script src="audio.js"></script>
   <script src="effects.js"></script>
-  <script src="app.js?v=ga4-events-1"></script>
-</body>
+  <script src="app.js?v=hub-2027a"></script>
+<script>
+(()=>{const gen=new URLSearchParams(location.search).get('gen');for(const a of document.querySelectorAll('.hub-link')){if(/^[1-9]\d?$/.test(gen))a.search='?gen='+gen;function label(){a.textContent=document.documentElement.lang.startsWith('en')?'More cards →':document.documentElement.lang==='zh-CN'?'更多贺卡 →':'睇另外兩張賀卡 →'}label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}})()
+</script></body>
 </html>
